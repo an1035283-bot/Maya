@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Maya ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff5c8a,#ff9eb5,#ffc1d1);
+    color:white;
+}
+
+/* Particle Background */
+#particleCanvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+}
+
+/* Main Container */
+.container{
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:500px;
+    min-height:460px;
+    padding:25px 20px;
+    text-align:center;
+
+    background:rgba(255,255,255,0.18);
+    border:1px solid rgba(255,255,255,0.45);
+    border-radius:30px;
+
+    backdrop-filter:blur(12px);
+    box-shadow:0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* Title */
+h1{
+    font-size:34px;
+    margin-bottom:15px;
+    text-shadow:0 0 20px #ff1493;
+}
+
+/* Main Text */
+#content{
+    min-height:230px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:20px;
+    line-height:1.8;
+    font-weight:bold;
+
+    animation:fadeIn 0.6s ease;
+}
+
+/* Highlight */
+.highlight{
+    display:inline-block;
+    padding:5px 12px;
+    margin:3px;
+    border-radius:12px;
+
+    background:rgba(255,20,147,0.75);
+
+    box-shadow:0 0 18px rgba(255,255,255,0.8);
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:50px;
+
+    background:white;
+    color:#ff1470;
+
+    font-size:18px;
+    font-weight:bold;
+
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.04);
+}
+
+button:active{
+    transform:scale(0.96);
+}
+
+/* =========================
+   PIXEL DISAPPEAR EFFECT
+========================= */
+
+.pixel-out{
+    animation:pixelOut 0.7s forwards !important;
+}
+
+@keyframes pixelOut{
+
+    0%{
+        opacity:1;
+        transform:scale(1);
+        filter:blur(0);
+    }
+
+    30%{
+        opacity:0.9;
+        transform:scale(1.05);
+        filter:blur(1px);
+    }
+
+    60%{
+        opacity:0.5;
+        transform:scale(0.8);
+        filter:blur(5px);
+    }
+
+    100%{
+        opacity:0;
+        transform:scale(0.2);
+        filter:blur(15px);
+    }
+
+}
+
+/* =========================
+   LETTER AREA
+========================= */
+
+.letter-area{
+    display:none;
+    position:relative;
+    width:250px;
+    height:300px;
+    margin:0 auto;
+}
+
+/* Letter Box */
+
+.letter-box{
+    position:absolute;
+    width:220px;
+    height:120px;
+
+    left:50%;
+    bottom:35px;
+
+    transform:translateX(-50%);
+
+    background:linear-gradient(135deg,#ff4081,#ff80ab);
+
+    border-radius:12px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+
+    overflow:visible;
+}
+
+/* Box Top */
+
+.box-top{
+    position:absolute;
+
+    width:0;
+    height:0;
+
+    left:0;
+    top:-55px;
+
+    border-left:110px solid transparent;
+    border-right:110px solid transparent;
+
+    border-bottom:60px solid #ff6aa2;
+}
+
+/* MAYA Text */
+
+.maya-name{
+    position:absolute;
+
+    z-index:10;
+
+    top:45px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    font-size:27px;
+    font-weight:bold;
+    letter-spacing:3px;
+
+    color:white;
+
+    text-shadow:
+        0 0 8px #ff1493,
+        0 0 15px white;
+}
+
+/* Small Letter */
+
+.letter{
+    position:absolute;
+
+    width:170px;
+    min-height:130px;
+
+    left:50%;
+    bottom:55px;
+
+    transform:translateX(-50%);
+
+    padding:15px 10px;
+
+    background:#fff9fb;
+    color:#ff1470;
+
+    border-radius:8px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+
+    z-index:-1;
+
+    transition:bottom 1s ease;
+}
+
+/* Letter Comes Out */
+
+.letter.open{
+    bottom:150px;
+    z-index:5;
+}
+
+/* Letter Text */
+
+.letter-text{
+    display:none;
+
+    margin:7px 0;
+
+    font-size:13px;
+    font-weight:bold;
+    line-height:1.5;
+
+    animation:textShow 0.5s ease forwards;
+}
+
+/* Letter Text Animation */
+
+@keyframes textShow{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* Open Letter Button */
+
+#openLetterBtn{
+    display:none;
+    margin-top:10px;
+}
+
+/* Fade In */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="particleCanvas"></canvas>
+
+<div class="container">
+
+<div class="card">
+
+<h1>For <span class="highlight">Maya ❤️</span></h1>
+
+
+<!-- MAIN TEXT -->
+
+<div id="content"></div>
+
+
+<!-- NEXT BUTTON -->
+
+<button id="nextBtn" onclick="nextPage()">
+    Next ❤️
+</button>
+
+
+<!-- =========================
+     LETTER AREA
+========================= -->
+
+<div class="letter-area" id="letterArea">
+
+
+    <!-- Small Letter -->
+
+    <div class="letter" id="letter">
+
+        <div class="letter-text">
+            💌 প্রিয় মায়া,
+        </div>
+
+        <div class="letter-text">
+            তোমার জন্য এই ছোট্ট চিঠি ❤️
+        </div>
+
+        <div class="letter-text">
+            তোমাকে দেখলে ভালো লাগে 😊
+        </div>
+
+        <div class="letter-text">
+            তোমার হাসিটা অনেক সুন্দর 🌸
+        </div>
+
+        <div class="letter-text">
+            সবসময় হাসিখুশি থেকো ❤️
+        </div>
+
+    </div>
+
+
+    <!-- Letter Box -->
+
+    <div class="letter-box">
+
+        <div class="box-top"></div>
+
+        <div class="maya-name">
+            MAYA ❤️
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LETTER BUTTON -->
+
+<button id="openLetterBtn" onclick="openLetter()">
+    💌 চিঠিটা বের করো
+</button>
+
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   MAIN TEXT PAGES
+========================= */
+
+let pages = [
+
+`<span class="highlight">
+আসসালামু আলাইকুম মায়া 🌸❤️
+</span>
+
+<br><br>
+
+আশা করি তুমি ভালো আছো 😊`,
+
+
+`মায়া... 🥺
+
+<br><br>
+
+তোমার জন্য
+
+<span class="highlight">
+ছোট্ট একটা Surprise 💖
+</span>
+
+আছে।`,
+
+
+`হয়তো আমি সবসময় সুন্দর করে বলতে পারি না...
+
+<br><br>
+
+কিন্তু
+
+<span class="highlight">
+তোমাকে দেখলে মনটা ভালো হয়ে যায় ❤️
+</span>`,
+
+
+`আর সবশেষে...
+
+<br><br>
+
+<span class="highlight">
+তোমার জন্য একটা চিঠি আছে 💌
+</span>`
+
+];
+
+
+let currentPage = 0;
+
+let content = document.getElementById("content");
+
+let nextBtn = document.getElementById("nextBtn");
+
+let letterArea = document.getElementById("letterArea");
+
+let openLetterBtn = document.getElementById("openLetterBtn");
+
+
+/* Show First Text */
+
+content.innerHTML = pages[currentPage];
+
+
+/* =========================
+   NEXT PAGE WITH PIXEL EFFECT
+========================= */
+
+function nextPage(){
+
+    /* Button temporarily disabled */
+
+    nextBtn.disabled = true;
+
+
+    /* Current text disappears */
+
+    content.classList.add("pixel-out");
+
+
+    setTimeout(function(){
+
+
+        currentPage++;
+
+
+        if(currentPage < pages.length){
+
+
+            /* Remove Effect */
+
+            content.classList.remove("pixel-out");
+
+
+            /* Show New Text */
+
+            content.innerHTML = pages[currentPage];
+
+
+            content.style.animation = "none";
+
+            content.offsetHeight;
+
+            content.style.animation = "fadeIn 0.6s ease";
+
+
+            nextBtn.disabled = false;
+
+
+        }else{
+
+
+            /* Last Text Gone */
+
+            content.style.display = "none";
+
+            nextBtn.style.display = "none";
+
+
+            /* Show Letter Box */
+
+            letterArea.style.display = "block";
+
+            openLetterBtn.style.display = "block";
+
+        }
+
+
+    },700);
+
+}
+
+
+/* =========================
+   LETTER OPEN
+========================= */
+
+let letterOpened = false;
+
+let textIndex = 0;
+
+
+function openLetter(){
+
+    let letter = document.getElementById("letter");
+
+    let texts = document.querySelectorAll(".letter-text");
+
+
+    /* First Click */
+
+    if(!letterOpened){
+
+
+        letter.classList.add("open");
+
+
+        letterOpened = true;
+
+
+        openLetterBtn.innerHTML = "Next লেখা ❤️";
+
+
+        return;
+
+    }
+
+
+    /* Show One Text */
+
+    if(textIndex < texts.length){
+
+
+        texts[textIndex].style.display = "block";
+
+
+        textIndex++;
+
+
+    }
+
+
+    /* All Finished */
+
+    if(textIndex >= texts.length){
+
+
+        openLetterBtn.innerHTML = "💖 শুধু তোমার জন্য";
+
+
+        openLetterBtn.disabled = true;
+
+
+    }
+
+}
+
+
+/* =========================
+   PARTICLE ANIMATION
+========================= */
+
+const canvas = document.getElementById("particleCanvas");
+
+const ctx = canvas.getContext("2d");
+
+
+function resizeCanvas(){
+
+    canvas.width = window.innerWidth;
+
+    canvas.height = window.innerHeight;
+
+}
+
+
+resizeCanvas();
+
+
+window.addEventListener("resize",resizeCanvas);
+
+
+/* Particles */
+
+let particles = [];
+
+
+for(let i = 0; i < 80; i++){
+
+
+    particles.push({
+
+        x:Math.random() * canvas.width,
+
+        y:Math.random() * canvas.height,
+
+        size:Math.random() * 3 + 1,
+
+        speedX:(Math.random() - 0.5) * 0.7,
+
+        speedY:(Math.random() - 0.5) * 0.7,
+
+        opacity:Math.random() * 0.8 + 0.2
+
+    });
+
+}
+
+
+/* Animate */
+
+function animateParticles(){
+
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    for(let i = 0; i < particles.length; i++){
+
+
+        let p = particles[i];
+
+
+        ctx.beginPath();
+
+
+        ctx.arc(
+
+            p.x,
+
+            p.y,
+
+            p.size,
+
+            0,
+
+            Math.PI * 2
+
+        );
+
+
+        ctx.fillStyle =
+
+        "rgba(255,255,255," +
+
+        p.opacity +
+
+        ")";
+
+
+        ctx.fill();
+
+
+        p.x += p.speedX;
+
+        p.y += p.speedY;
+
+
+        if(p.x < 0 || p.x > canvas.width){
+
+            p.speedX *= -1;
+
+        }
+
+
+        if(p.y < 0 || p.y > canvas.height){
+
+            p.speedY *= -1;
+
+        }
+
+    }
+
+
+    requestAnimationFrame(animateParticles);
+
+}
+
+
+animateParticles();
+
+</script>
+
+</body>
+</html>
